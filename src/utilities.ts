@@ -1,6 +1,7 @@
 const CUSTOM_PROPERTY_REGEX = /^--[a-zA-Z0-9_-]+$/;
 const HYPHEN_REGEX = /-([a-z])/g;
 const NO_HYPHEN_REGEX = /^[^-]+$/;
+const UPPERCASE_REGEX = /^[A-Z]+$/;
 const VENDOR_PREFIX_REGEX = /^-(webkit|moz|ms|o|khtml)-/;
 const MS_VENDOR_PREFIX_REGEX = /^-(ms)-/;
 
@@ -35,7 +36,8 @@ export interface CamelCaseOptions {
  */
 export const camelCase = (property: string, options: CamelCaseOptions = {}) => {
   if (skipCamelCase(property)) {
-    return property;
+    // CSS properties are case-insensitive (e.g., `COLOR`)
+    return UPPERCASE_REGEX.test(property) ? property.toLowerCase() : property;
   }
 
   property = property.toLowerCase();

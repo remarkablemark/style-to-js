@@ -40,6 +40,7 @@ describe('camelCase', () => {
     ['foo-bar', 'fooBar'],
     ['foo-bar-baz', 'fooBarBaz'],
     ['CAMEL-CASE', 'camelCase'],
+    ['UPPERCASE', 'uppercase'],
   ])('transforms "%s" to "%s"', (property, expected) => {
     expect(camelCase(property)).toBe(expected);
   });
