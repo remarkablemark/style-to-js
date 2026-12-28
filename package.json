@@ -3,6 +3,12 @@
   "version": "2.0.2",
   "description": "Parses CSS inline style to JavaScript object (camelCased).",
   "author": "Mark <mark@remarkablemark.org>",
+  "funding": [
+    {
+      "type": "github",
+      "url": "https://github.com/sponsors/remarkablemark"
+    }
+  ],
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
@@ -14,11 +20,11 @@
   },
   "scripts": {
     "build": "tsdown",
-    "clean": "rm -rf dist umd",
+    "clean": "rm -rf coverage dist umd",
     "lint": "eslint .",
     "lint:fix": "npm run lint -- --fix",
     "lint:package": "publint",
-    "lint:tsc": "tsc --noEmit",
+    "lint:tsc": "tsc",
     "lint:types": "npx @arethetypeswrong/cli --pack",
     "prepare": "husky",
     "prepublishOnly": "npm run lint && npm run lint:tsc && npm run test:ci && npm run clean && npm run build",
@@ -54,7 +60,6 @@
     "eslint-config-prettier": "10.2.0",
     "eslint-plugin-prettier": "5.5.7",
     "eslint-plugin-simple-import-sort": "14.0.0",
-    "globals": "17.15.1",
     "husky": "9.1.7",
     "jest": "30.5.2",
     "lint-staged": "17.7.1",
