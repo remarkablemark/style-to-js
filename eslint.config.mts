@@ -1,15 +1,12 @@
-import { fileURLToPath } from 'node:url';
-
 import js from '@eslint/js';
 import { defineConfig, includeIgnoreFile } from 'eslint/config';
-import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended';
+import prettier from 'eslint-plugin-prettier';
 import simpleImportSort from 'eslint-plugin-simple-import-sort';
-import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
-const gitignorePath = fileURLToPath(new URL('.gitignore', import.meta.url));
+const gitignorePath = new URL('.gitignore', import.meta.url).pathname;
 
-export default defineConfig(
+export default defineConfig([
   includeIgnoreFile(gitignorePath),
 
   {
@@ -17,33 +14,27 @@ export default defineConfig(
 
     plugins: {
       'simple-import-sort': simpleImportSort,
+      prettier,
     },
 
     extends: [
       js.configs.recommended,
-      tseslint.configs.recommended,
-      tseslint.configs.recommendedTypeChecked,
       tseslint.configs.strictTypeChecked,
       tseslint.configs.stylisticTypeChecked,
-      eslintPluginPrettierRecommended,
     ],
 
     languageOptions: {
       parserOptions: {
+        projectService: {},
         tsconfigRootDir: import.meta.dirname,
-        project: ['./tsconfig.json'],
-      },
-      globals: {
-        ...globals.jest,
-        ...globals.node,
       },
     },
 
     rules: {
       'no-console': 'error',
-      'no-debugger': 'error',
+      'prettier/prettier': 'error',
       'simple-import-sort/exports': 'error',
       'simple-import-sort/imports': 'error',
     },
   },
-);
+]);
