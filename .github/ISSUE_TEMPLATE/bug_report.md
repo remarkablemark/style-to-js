@@ -23,7 +23,6 @@ assignees: remarkablemark
 Creating a bug demo will help speed up the process of resolving the issue:
 
 * JSFiddle: https://jsfiddle.net/remarkablemark/04nob1y7/
-* Replit: https://replit.com/@remarkablemark/style-to-js
 -->
 
 ## Environment
