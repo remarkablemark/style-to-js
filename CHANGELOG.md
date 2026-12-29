@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.0.3](https://github.com/remarkablemark/style-to-js/compare/v2.0.2...v2.0.3) (2026-12-29)
+
+### Build System
+
+- **deps:** bump style-to-object from 2.0.2 to 2.0.3 ([#1059](https://github.com/remarkablemark/style-to-js/issues/1059)) ([5bdf642](https://github.com/remarkablemark/style-to-js/commit/5bdf6429164716c4d79366a0877e0b5e0d18d90d))
+
 ## [2.0.2](https://github.com/remarkablemark/style-to-js/compare/v2.0.1...v2.0.2) (2026-07-07)
 
 ### Bug Fixes
