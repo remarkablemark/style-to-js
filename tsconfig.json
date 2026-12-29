@@ -1,18 +1,11 @@
 {
-  "extends": "./tsconfig.build.json",
   "compilerOptions": {
-    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.tsbuildinfo",
-    "allowJs": true,
+    "target": "es6",
     "module": "nodenext",
-    "noEmit": true,
-    "rootDir": ".",
-    "skipLibCheck": true
+    "declaration": true,
+    "declarationMap": true,
+    "types": ["node", "vitest/globals"],
+    "noEmit": true
   },
-  "include": [
-    "src/**/*.ts",
-    "src/**/*.test.ts",
-    "*.config.ts",
-    "eslint.config.mts"
-  ],
-  "exclude": []
+  "include": ["src/**/*.ts", "*.config.mts"]
 }

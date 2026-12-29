@@ -28,9 +28,9 @@
     "lint:types": "npx @arethetypeswrong/cli --pack",
     "prepare": "husky",
     "prepublishOnly": "npm run lint && npm run lint:tsc && npm run test:ci && npm run clean && npm run build",
-    "test": "jest --detectOpenHandles",
-    "test:ci": "CI=true npm test -- --ci --colors --coverage",
-    "test:watch": "npm test -- --watch"
+    "test": "vitest run",
+    "test:ci": "npm test -- --coverage",
+    "test:watch": "vitest"
   },
   "repository": {
     "type": "git",
@@ -55,21 +55,20 @@
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
     "@eslint/js": "10.0.1",
-    "@types/jest": "30.0.0",
+    "@types/node": "26.6.12",
+    "@vitest/coverage-v8": "5.1.2",
     "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",
     "eslint-plugin-prettier": "5.5.7",
     "eslint-plugin-simple-import-sort": "14.0.0",
     "husky": "9.1.7",
-    "jest": "30.5.2",
     "lint-staged": "17.7.1",
     "prettier": "3.10.3",
     "publint": "0.3.25",
-    "ts-jest": "29.4.15",
-    "ts-node": "10.9.2",
     "tsdown": "0.23.12",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.77.0"
+    "typescript-eslint": "8.77.0",
+    "vitest": "5.1.2"
   },
   "files": [
     "dist/",
