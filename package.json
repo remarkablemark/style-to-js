@@ -48,7 +48,7 @@
     "style-to-js"
   ],
   "dependencies": {
-    "style-to-object": "2.0.3"
+    "style-to-object": "2.0.4"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "0.18.6",
